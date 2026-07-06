@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Aldridge — Boutique Hotel, Charleston</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1C2B2E;
+    --sand:#EFE7D8;
+    --teal:#2F5D5A;
+    --gold:#B78A3E;
+    --white:#FBF9F4;
+    --line:rgba(28,43,46,0.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Jost',sans-serif;font-weight:400;color:var(--ink);background:var(--white);line-height:1.7;}
+  a{color:inherit;}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 32px;}
+
+  header{padding:26px 0;position:sticky;top:0;background:rgba(251,249,244,0.95);backdrop-filter:blur(6px);z-index:20;}
+  header .wrap{display:flex;justify-content:space-between;align-items:center;}
+  .logo{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.6rem;letter-spacing:0.02em;}
+  nav{display:flex;align-items:center;gap:32px;}
+  nav a{font-size:0.85rem;text-decoration:none;color:var(--ink);letter-spacing:0.04em;text-transform:uppercase;}
+  nav a:hover{color:var(--teal);}
+  .nav-cta{border:1px solid var(--ink);padding:10px 22px;}
+  .nav-cta:hover{background:var(--ink);color:var(--white);}
+
+  .hero{position:relative;padding:0;}
+  .hero-visual{width:100%;height:560px;position:relative;overflow:hidden;}
+  .hero-visual svg{width:100%;height:100%;display:block;}
+  .hero-copy{
+    position:absolute;bottom:56px;left:0;right:0;color:#fff;
+  }
+  .hero-copy .wrap{max-width:1140px;}
+  .eyebrow{font-size:0.82rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;}
+  h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:4rem;line-height:1.05;max-width:640px;}
+  .hero-copy p{margin-top:20px;font-size:1.1rem;max-width:460px;color:#ECE7DA;}
+  .hero-copy .cta{margin-top:30px;display:flex;gap:14px;}
+  .btn{display:inline-block;padding:15px 30px;font-size:0.85rem;letter-spacing:0.05em;text-transform:uppercase;text-decoration:none;}
+  .btn-primary{background:var(--gold);color:var(--ink);font-weight:600;}
+  .btn-primary:hover{background:#c9994f;}
+  .btn-outline{border:1px solid #fff;color:#fff;}
+  .btn-outline:hover{background:#fff;color:var(--ink);}
+
+  .stat-strip{background:var(--teal);color:#fff;padding:26px 0;}
+  .stat-strip .wrap{display:flex;justify-content:space-around;flex-wrap:wrap;gap:20px;text-align:center;}
+  .stat-strip b{display:block;font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:600;}
+  .stat-strip span{font-size:0.78rem;letter-spacing:0.06em;text-transform:uppercase;color:#CFE0DD;}
+
+  section{padding:88px 0;}
+  .kicker{font-size:0.8rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;}
+  h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:2.5rem;max-width:640px;}
+  .section-head p{margin-top:16px;color:#4c5a5c;max-width:520px;}
+
+  .about{background:var(--sand);}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+  .about-visual svg{width:100%;height:auto;}
+  .about-copy p{color:#3a4547;margin-bottom:16px;max-width:460px;}
+
+  .rooms-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+  .room-card{border:1px solid var(--line);}
+  .room-visual{height:180px;}
+  .room-visual svg{width:100%;height:100%;display:block;}
+  .room-body{padding:24px;}
+  .room-body h3{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.4rem;margin-bottom:8px;}
+  .room-body p{font-size:0.9rem;color:#4c5a5c;margin-bottom:16px;}
+  .room-meta{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:14px;}
+  .room-meta .price{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.2rem;}
+  .room-meta .price span{font-size:0.75rem;font-weight:400;color:#4c5a5c;}
+  .room-meta a{font-size:0.8rem;text-decoration:underline;text-underline-offset:3px;}
+
+  .amenities{background:var(--ink);color:var(--white);}
+  .amenities .kicker{color:var(--gold);}
+  .amenities h2{color:var(--white);}
+  .amen-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-top:46px;}
+  .amen-card{text-align:left;}
+  .amen-card .icon{width:48px;height:48px;border:1px solid rgba(255,255,255,0.25);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:16px;}
+  .amen-card h3{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.2rem;margin-bottom:6px;}
+  .amen-card p{font-size:0.85rem;color:#B9C4C2;}
+
+  .gallery-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:auto auto;gap:16px;}
+  .gallery-grid svg{width:100%;height:100%;display:block;}
+  .g1{grid-row:span 2;}
+
+  .quote{max-width:720px;margin:0 auto;text-align:center;}
+  .quote p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.8rem;line-height:1.4;color:var(--ink);}
+  .quote .who{margin-top:20px;font-size:0.85rem;letter-spacing:0.05em;text-transform:uppercase;color:#4c5a5c;}
+
+  .book{background:var(--sand);}
+  .book-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;}
+  .book-form{background:var(--white);border:1px solid var(--line);padding:34px;display:grid;gap:16px;}
+  .book-form .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .book-form label{font-size:0.78rem;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;display:block;}
+  .book-form input, .book-form select{width:100%;padding:12px 14px;border:1px solid var(--line);font-family:'Jost',sans-serif;font-size:0.94rem;background:#fff;}
+  .book-form button{background:var(--ink);color:#fff;border:none;padding:15px;font-size:0.85rem;letter-spacing:0.05em;text-transform:uppercase;cursor:pointer;}
+  .book-form button:hover{background:var(--teal);}
+  .book-info p{color:#3a4547;margin-bottom:24px;max-width:420px;}
+  .info-row{margin-bottom:16px;font-size:0.95rem;}
+  .info-row span{display:block;font-size:0.75rem;color:#4c5a5c;text-transform:uppercase;letter-spacing:0.05em;}
+
+  footer{padding:40px 0;border-top:1px solid var(--line);}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;}
+  footer p{font-size:0.85rem;color:#4c5a5c;}
+  .foot-links{display:flex;gap:22px;}
+  .foot-links a{font-size:0.85rem;text-decoration:none;color:#4c5a5c;}
+  .foot-links a:hover{color:var(--teal);}
+
+  @media(max-width:900px){
+    h1{font-size:2.6rem;}
+    .about-grid,.book-grid{grid-template-columns:1fr;}
+    .rooms-grid{grid-template-columns:1fr;}
+    .amen-grid{grid-template-columns:1fr 1fr;}
+    .gallery-grid{grid-template-columns:1fr 1fr;}
+    .g1{grid-row:span 1;}
+    nav a:not(.nav-cta){display:none;}
+    .book-form .row2{grid-template-columns:1fr;}
+    .hero-visual{height:420px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo">The Aldridge</div>
+    <nav>
+      <a href="#rooms">Rooms</a>
+      <a href="#amenities">Amenities</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#book" class="nav-cta">Book a Stay</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-visual">
+    <svg viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <rect width="1200" height="560" fill="#1C2B2E"/>
+      <rect width="1200" height="560" fill="url(#g1)"/>
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#2F5D5A" stop-opacity="0.9"/>
+          <stop offset="1" stop-color="#1C2B2E" stop-opacity="0.95"/>
+        </linearGradient>
+      </defs>
+      <!-- building silhouette -->
+      <g opacity="0.85">
+        <rect x="260" y="180" width="680" height="340" fill="#162325"/>
+        <rect x="300" y="220" width="70" height="90" fill="#B78A3E" opacity="0.5"/>
+        <rect x="390" y="220" width="70" height="90" fill="#B78A3E" opacity="0.35"/>
+        <rect x="480" y="220" width="70" height="90" fill="#B78A3E" opacity="0.6"/>
+        <rect x="570" y="220" width="70" height="90" fill="#B78A3E" opacity="0.3"/>
+        <rect x="660" y="220" width="70" height="90" fill="#B78A3E" opacity="0.5"/>
+        <rect x="750" y="220" width="70" height="90" fill="#B78A3E" opacity="0.4"/>
+        <rect x="840" y="220" width="70" height="90" fill="#B78A3E" opacity="0.55"/>
+        <rect x="300" y="340" width="70" height="90" fill="#B78A3E" opacity="0.35"/>
+        <rect x="390" y="340" width="70" height="90" fill="#B78A3E" opacity="0.5"/>
+        <rect x="480" y="340" width="70" height="90" fill="#B78A3E" opacity="0.3"/>
+        <rect x="570" y="340" width="70" height="90" fill="#B78A3E" opacity="0.55"/>
+        <rect x="660" y="340" width="70" height="90" fill="#B78A3E" opacity="0.35"/>
+        <rect x="750" y="340" width="70" height="90" fill="#B78A3E" opacity="0.45"/>
+        <rect x="840" y="340" width="70" height="90" fill="#B78A3E" opacity="0.3"/>
+        <rect x="560" y="440" width="90" height="80" fill="#0F1A1C"/>
+      </g>
+      <circle cx="1050" cy="90" r="46" fill="#EFE7D8" opacity="0.9"/>
+    </svg>
+  </div>
+  <div class="hero-copy">
+    <div class="wrap">
+      <div class="eyebrow">Boutique Hotel — Historic Charleston</div>
+      <h1>A quiet kind of luxury.</h1>
+      <p>Eighteen rooms in a restored 1890s townhouse, steps from the harbor. Personal service, no crowds, no queues.</p>
+      <div class="cta">
+        <a href="#book" class="btn btn-primary">Check Availability</a>
+        <a href="#rooms" class="btn btn-outline">View Rooms</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stat-strip">
+  <div class="wrap">
+    <div><b>18</b><span>Rooms &amp; Suites</span></div>
+    <div><b>4.9</b><span>Guest Rating</span></div>
+    <div><b>1890</b><span>Building Est.</span></div>
+    <div><b>2 min</b><span>Walk to Harbor</span></div>
+  </div>
+</div>
+
+<section id="about" class="about">
+  <div class="wrap about-grid">
+    <div class="about-visual">
+      <svg viewBox="0 0 300 340" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="20" width="260" height="300" fill="#fff" stroke="#1C2B2E" stroke-opacity="0.1"/>
+        <rect x="20" y="20" width="260" height="150" fill="#2F5D5A"/>
+        <circle cx="150" cy="95" r="38" fill="#EFE7D8" opacity="0.9"/>
+        <rect x="50" y="190" width="200" height="10" fill="#1C2B2E"/>
+        <rect x="50" y="212" width="150" height="8" fill="#8a9a98"/>
+        <rect x="50" y="232" width="180" height="8" fill="#8a9a98"/>
+        <rect x="50" y="270" width="110" height="30" fill="#B78A3E"/>
+      </svg>
+    </div>
+    <div class="about-copy">
+      <div class="kicker">Our Story</div>
+      <h2>Restored, not renovated.</h2>
+      <p>The Aldridge occupies a townhouse built in 1890, carefully restored over three years to preserve its original moulding, heart-pine floors, and iron balconies — with the comfort of a modern boutique hotel underneath.</p>
+      <p>Every room is different. We'd rather you remember which one you stayed in than forget it entirely.</p>
+    </div>
+  </div>
+</section>
+
+<section id="rooms">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Accommodations</div>
+      <h2>Rooms &amp; Suites</h2>
+      <p>Eighteen rooms across three categories, each individually decorated.</p>
+    </div>
+    <div class="rooms-grid" style="margin-top:44px;">
+      <div class="room-card">
+        <div class="room-visual"><svg viewBox="0 0 300 180"><rect width="300" height="180" fill="#EFE7D8"/><rect x="30" y="60" width="240" height="90" fill="#fff" stroke="#1C2B2E" stroke-opacity="0.1"/><rect x="50" y="80" width="100" height="50" fill="#2F5D5A" opacity="0.7"/><circle cx="220" cy="90" r="20" fill="#B78A3E" opacity="0.6"/></svg></div>
+        <div class="room-body">
+          <h3>The Garden Room</h3>
+          <p>Queen bed, courtyard view, clawfoot tub. Our quietest rooms.</p>
+          <div class="room-meta"><div class="price">$245<span>/night</span></div><a href="#book">Book →</a></div>
+        </div>
+      </div>
+      <div class="room-card">
+        <div class="room-visual"><svg viewBox="0 0 300 180"><rect width="300" height="180" fill="#DCE4DD"/><rect x="30" y="55" width="240" height="95" fill="#fff" stroke="#1C2B2E" stroke-opacity="0.1"/><rect x="50" y="75" width="130" height="55" fill="#1C2B2E" opacity="0.55"/><circle cx="230" cy="90" r="22" fill="#B78A3E" opacity="0.6"/></svg></div>
+        <div class="room-body">
+          <h3>The Harbor Room</h3>
+          <p>King bed, partial harbor view, private balcony.</p>
+          <div class="room-meta"><div class="price">$320<span>/night</span></div><a href="#book">Book →</a></div>
+        </div>
+      </div>
+      <div class="room-card">
+        <div class="room-visual"><svg viewBox="0 0 300 180"><rect width="300" height="180" fill="#EAD9BE"/><rect x="30" y="50" width="240" height="100" fill="#fff" stroke="#1C2B2E" stroke-opacity="0.1"/><rect x="50" y="70" width="160" height="60" fill="#B78A3E" opacity="0.5"/><circle cx="235" cy="85" r="24" fill="#2F5D5A" opacity="0.6"/></svg></div>
+        <div class="room-body">
+          <h3>The Aldridge Suite</h3>
+          <p>Full suite with sitting room, soaking tub, and rooftop access.</p>
+          <div class="room-meta"><div class="price">$495<span>/night</span></div><a href="#book">Book →</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="amenities" class="amenities">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Amenities</div>
+      <h2>Everything, quietly included</h2>
+    </div>
+    <div class="amen-grid">
+      <div class="amen-card">
+        <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#EFE7D8" stroke-width="1.6"><path d="M3 21h18M5 21V9l7-6 7 6v12M9 21v-6h6v6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Rooftop Terrace</h3>
+        <p>Open to guests year-round, with harbor views at sunset.</p>
+      </div>
+      <div class="amen-card">
+        <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#EFE7D8" stroke-width="1.6"><path d="M3 11h18M3 11v9h18v-9M3 11l2-6h14l2 6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>In-House Café</h3>
+        <p>Breakfast included, open to the public for lunch.</p>
+      </div>
+      <div class="amen-card">
+        <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#EFE7D8" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>24-Hour Concierge</h3>
+        <p>Reservations, luggage, and local recommendations any hour.</p>
+      </div>
+      <div class="amen-card">
+        <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#EFE7D8" stroke-width="1.6"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18" stroke-linecap="round"/></svg></div>
+        <h3>Private Parking</h3>
+        <p>Complimentary valet parking for all overnight guests.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Gallery</div>
+      <h2>A look inside</h2>
+    </div>
+    <div class="gallery-grid" style="margin-top:40px;height:460px;">
+      <svg class="g1" viewBox="0 0 300 460"><rect width="300" height="460" fill="#2F5D5A"/><circle cx="150" cy="180" r="70" fill="#EFE7D8" opacity="0.85"/><rect x="40" y="330" width="220" height="10" fill="#1C2B2E" opacity="0.4"/></svg>
+      <svg viewBox="0 0 300 220"><rect width="300" height="220" fill="#EAD9BE"/><rect x="60" y="60" width="180" height="100" fill="#fff" opacity="0.8"/></svg>
+      <svg viewBox="0 0 300 220"><rect width="300" height="220" fill="#1C2B2E"/><path d="M50 170 L150 60 L250 170 Z" fill="#B78A3E" opacity="0.7"/></svg>
+      <svg viewBox="0 0 300 220"><rect width="300" height="220" fill="#DCE4DD"/><circle cx="150" cy="110" r="55" fill="#2F5D5A" opacity="0.6"/></svg>
+      <svg viewBox="0 0 300 220"><rect width="300" height="220" fill="#B78A3E"/><rect x="70" y="70" width="160" height="80" fill="#1C2B2E" opacity="0.5"/></svg>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap quote">
+    <div class="kicker" style="text-align:center;">Guest Review</div>
+    <p>"We've stayed at hotels twice this price with half the character. The staff remembered our names by breakfast the second morning."</p>
+    <div class="who">— Rachel &amp; Tom, Anniversary Stay</div>
+  </div>
+</section>
+
+<section id="book" class="book">
+  <div class="wrap book-grid">
+    <div class="book-info">
+      <div class="kicker">Reservations</div>
+      <h2>Check availability</h2>
+      <p>Best rates are always on our own site — no booking fees, no third-party markup.</p>
+      <div class="info-row"><span>Address</span><b>44 Church St., Charleston, SC 29401</b></div>
+      <div class="info-row"><span>Phone</span><b>(843) 555-0117</b></div>
+      <div class="info-row"><span>Email</span><b>stay@thealdridgehotel.com</b></div>
+    </div>
+    <form class="book-form" onsubmit="event.preventDefault();">
+      <div class="row2">
+        <div><label for="in">Check-in</label><input id="in" type="date"></div>
+        <div><label for="out">Check-out</label><input id="out" type="date"></div>
+      </div>
+      <div class="row2">
+        <div><label for="guests">Guests</label><select id="guests"><option>1 Guest</option><option>2 Guests</option><option>3 Guests</option><option>4+ Guests</option></select></div>
+        <div><label for="room">Room Type</label><select id="room"><option>Garden Room</option><option>Harbor Room</option><option>Aldridge Suite</option></select></div>
+      </div>
+      <div><label for="email">Email</label><input id="email" type="email" placeholder="you@email.com"></div>
+      <button type="submit">Check Availability</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 The Aldridge Hotel. All rights reserved.</p>
+    <div class="foot-links">
+      <a href="#">Instagram</a>
+      <a href="#">Private Events</a>
+      <a href="#book">Book a Stay</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
